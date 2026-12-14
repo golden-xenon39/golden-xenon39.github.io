@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白马体育_城市运动场馆运营_青少年体育培训</title>
+<meta name="description" content="白马体育专注城市运动场馆运营与青少年体育培训，提供篮球、羽毛球、游泳、体能训练课程，覆盖场馆预约、赛事活动与会员服务，让运动成为日常。">
+<meta name="keywords" content="白马体育,城市运动场馆,青少年体育培训,篮球课程,羽毛球场地,游泳培训,体能训练">
+<meta name="author" content="白马体育">
+<meta name="theme-color" content="#0f5c4a">
+<link rel="canonical" href="https://www.baimasports.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="白马体育_城市运动场馆运营_青少年体育培训">
+<meta property="og:description" content="白马体育专注城市运动场馆运营与青少年体育培训，提供篮球、羽毛球、游泳、体能训练课程，让运动成为日常。">
+<meta property="og:locale" content="zh_CN">
+<style>
+  :root{
+    --brand:#0f5c4a;
+    --brand-2:#12866a;
+    --brand-soft:#e6f4ef;
+    --accent:#e8a33d;
+    --accent-soft:#fdf1de;
+    --ink:#12211d;
+    --ink-2:#3a4f48;
+    --muted:#728a82;
+    --line:#dbe7e2;
+    --bg:#f6faf8;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(15,92,74,.08);
+    --shadow-lg:0 18px 44px rgba(15,92,74,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{color:var(--brand)}
+  h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;letter-spacing:.2px}
+  h1{font-size:clamp(1.75rem,3.6vw,2.7rem);font-weight:800}
+  h2{font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:800}
+  h3{font-size:clamp(1.08rem,1.6vw,1.3rem);font-weight:700}
+  p{margin:0 0 1em}
+  ul{margin:0 0 1em;padding-left:1.15em}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+  .skip:focus{left:8px;top:8px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,250,248,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:900;font-size:1.22rem;color:var(--brand);letter-spacing:.5px}
+  .logo-mark{
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--brand),var(--brand-2));
+    color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900;
+    box-shadow:0 6px 14px rgba(15,92,74,.25);
+  }
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav.main a{padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);font-size:.94rem;font-weight:600;transition:.2s}
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand);outline:none}
+  .nav-actions{display:flex;align-items:center;gap:.5rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    border:1px solid transparent;border-radius:11px;padding:.55rem 1.05rem;
+    font-size:.94rem;font-weight:700;cursor:pointer;transition:.22s;font-family:inherit;
+  }
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-2);transform:translateY(-1px);box-shadow:0 8px 18px rgba(18,134,106,.28);outline:none}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--brand)}
+  .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand-2);background:var(--brand-soft);outline:none}
+  .menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;cursor:pointer}
+  .menu-toggle span{display:block;width:20px;height:2px;background:var(--brand);margin:4px 0;border-radius:2px;transition:.25s}
+
+  /* hero */
+  .hero{position:relative;padding:clamp(2rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(900px 420px at 88% -10%,rgba(18,134,106,.18),transparent 70%),
+      radial-gradient(700px 380px at 4% 110%,rgba(232,163,61,.16),transparent 70%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.45rem;background:var(--brand-soft);color:var(--brand);
+    padding:.32rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:1rem;border:1px solid #cfe8df;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--brand-2);display:inline-block}
+  .hero p.lead{font-size:clamp(1rem,1.4vw,1.14rem);color:var(--ink-2);max-width:38em}
+  .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem;max-width:520px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem .7rem;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:clamp(1.15rem,2vw,1.5rem);color:var(--brand);font-weight:900;line-height:1.2}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  .hero-visual{position:relative}
+  .hero-visual img{border-radius:22px;box-shadow:var(--shadow-lg);aspect-ratio:4/3.4;object-fit:cover;width:100%}
+  .hero-badge{
+    position:absolute;right:-6px;bottom:16px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:.7rem .95rem;box-shadow:var(--shadow-lg);font-size:.82rem;color:var(--ink-2);max-width:220px;
+  }
+  .hero-badge b{color:var(--brand);display:block;font-size:.95rem}
+
+  /* sections */
+  section{padding:clamp(2.2rem,5vw,4rem) 0;scroll-margin-top:78px}
+  .sec-head{max-width:760px;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+  .sec-head p{color:var(--ink-2);margin:0}
+  .tag{color:var(--brand-2);font-weight:800;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:.4rem}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.2vw,1.5rem)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.2vw,1.6rem)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(1.1rem,2vw,1.6rem);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#baded3}
+  .card h3{margin-bottom:.4rem}
+  .card p{color:var(--ink-2);margin-bottom:.6rem}
+  .icon-chip{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);font-weight:900;font-size:1.05rem;margin-bottom:.85rem;
+  }
+  .icon-chip.gold{background:var(--accent-soft);color:#a97319}
+
+  /* programs */
+  .program-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .program-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .program-body{padding:1.05rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+  .program-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.55rem}
+  .pill{font-size:.74rem;font-weight:700;background:var(--brand-soft);color:var(--brand);padding:.18rem .55rem;border-radius:999px}
+  .pill.gold{background:var(--accent-soft);color:#8f6216}
+  .program-body p{flex:1}
+
+  /* filters */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+  .chip{
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+    padding:.4rem .95rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+
+  /* venue list */
+  .venue{display:grid;grid-template-columns:1fr;gap:0}
+  .venue-item{
+    display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;
+    padding:1rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.8rem;
+    transition:.22s;
+  }
+  .venue-item:hover{border-color:#baded3;box-shadow:var(--shadow)}
+  .venue-item h3{margin:0 0 .2rem;font-size:1.02rem}
+  .venue-item p{margin:0;font-size:.86rem;color:var(--muted)}
+
+  /* news */
+  .news-list{display:grid;gap:.9rem}
+  .news-item{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;transition:.22s}
+  .news-item:hover{border-color:#baded3;box-shadow:var(--shadow);transform:translateX(3px)}
+  .news-date{background:var(--brand-soft);color:var(--brand);border-radius:10px;padding:.45rem .7rem;text-align:center;font-weight:800;font-size:.8rem;line-height:1.25;min-width:66px}
+  .news-date b{display:block;font-size:1.15rem}
+  .news-item h3{margin:0 0 .25rem;font-size:1.02rem}
+  .news-item p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+  /* FAQ */
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:.9rem 1.1rem;margin-bottom:.75rem;transition:.2s}
+  .faq details[open]{border-color:#baded3;box-shadow:var(--shadow)}
+  .faq summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--brand-2);font-size:1.3rem;font-weight:700;line-height:1;transition:.2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{margin:.75rem 0 0;color:var(--ink-2);font-size:.93rem}
+
+  /* engagement bar */
+  .engage{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+  .act-btn{
+    display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.42rem .9rem;font-size:.86rem;font-weight:700;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .act-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+  .act-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .act-btn.on.gold-on{background:var(--accent);border-color:var(--accent);color:#3c2a08}
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(135deg,var(--brand),#0a4538 55%,#0e6a52);
+    color:#eaf6f1;border-radius:22px;padding:clamp(1.6rem,4vw,3rem);
+    display:grid;grid-template-columns:1.3fr .7fr;gap:1.5rem;align-items:center;box-shadow:var(--shadow-lg);
+  }
+  .cta-band h2{color:#fff}
+  .cta-band p{color:#c9e6db;margin-bottom:0}
+  .cta-band .btn-primary{background:var(--accent);color:#3c2a08}
+  .cta-band .btn-primary:hover{background:#f2b556;box-shadow:0 10px 22px rgba(232,163,61,.35)}
+  .cta-band .btn-ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+  .cta-band .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+  /* footer */
+  footer.site{background:#0c2a23;color:#b9d4cb;padding:clamp(2rem,4vw,3rem) 0 1.2rem;margin-top:2rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.6rem}
+  footer.site h4{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+  footer.site a{color:#b9d4cb;font-size:.9rem}
+  footer.site a:hover{color:#fff}
+  footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fb2a8}
+  .brand-foot{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:900;font-size:1.1rem;margin-bottom:.7rem}
+
+  /* toast & modal */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:120;
+    background:#0c2a23;color:#fff;padding:.7rem 1.15rem;border-radius:11px;font-size:.9rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:.3s;box-shadow:0 14px 34px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(8,26,22,.55);z-index:110;display:none;place-items:center;padding:1.2rem;
+  }
+  .modal-backdrop.show{display:grid}
+  .modal{
+    background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.5rem;box-shadow:0 30px 70px rgba(0,0,0,.3);
+    max-height:86vh;overflow:auto;
+  }
+  .modal h3{margin-top:0}
+  .modal label{display:block;font-size:.85rem;font-weight:700;color:var(--ink-2);margin:.7rem 0 .3rem}
+  .modal input,.modal textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;font-family:inherit;font-size:.92rem;background:#fbfdfc;
+  }
+  .modal input:focus,.modal textarea:focus{outline:2px solid var(--brand-2);outline-offset:1px;border-color:var(--brand-2)}
+  .modal-actions{display:flex;justify-content:flex-end;gap:.55rem;margin-top:1.1rem}
+
+  .to-top{
+    position:fixed;right:18px;bottom:22px;z-index:90;width:44px;height:44px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;font-weight:800;
+    box-shadow:0 10px 24px rgba(15,92,74,.3);opacity:0;visibility:hidden;transition:.28s;
+  }
+  .to-top.show{opacity:1;visibility:visible}
+  .to-top:hover{background:var(--brand-2)}
+
+  .hidden{display:none !important}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+    .hero-visual{order:-1}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .cta-band{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow-lg);display:none;padding:.6rem .9rem 1rem;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem}
+    nav.main a{display:block;padding:.65rem .7rem}
+    .menu-toggle{display:block}
+    .nav-actions .btn-primary{display:none}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .hero-stats{max-width:none}
+    .hero-badge{position:static;margin-top:.9rem;max-width:none}
+    .venue-item{grid-template-columns:1fr;align-items:start}
+    .venue-item .btn{width:100%}
+  }
+  @media (max-width:480px){
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="白马体育首页">
+      <span class="logo-mark" aria-hidden="true">白</span>
+      <span>白马体育</span>
+    </a>
+    <nav class="main" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌介绍</a></li>
+        <li><a href="#programs">课程项目</a></li>
+        <li><a href="#venues">场馆网络</a></li>
+        <li><a href="#coach">教练团队</a></li>
+        <li><a href="#news">运动资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" type="button" data-open-modal="join">预约体验</button>
+      <button class="btn btn-primary" type="button" data-open-modal="join">会员加入</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>城市运动生活方式品牌</span>
+        <h1>白马体育，让每一次运动都值得期待</h1>
+        <p class="lead">白马体育深耕城市运动场馆运营与青少年体育培训，围绕篮球、羽毛球、游泳与体能训练建立标准化课程体系。从场馆预约、班级分组到赛事活动与会员服务，我们用清晰的流程与专业的教练，把运动变成可以长期坚持的日常。</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" type="button" data-open-modal="join">领取体验课方案</button>
+          <a class="btn btn-ghost" href="#programs">查看课程项目</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>18</b><span>座在营场馆</span></div>
+          <div class="stat"><b>6200+</b><span>在读学员</span></div>
+          <div class="stat"><b>96%</b><span>续课满意度</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=70" alt="白马体育室内篮球馆中，青少年学员在教练指导下进行运球训练" width="1000" height="850" loading="eager">
+        <div class="hero-badge">
+          <b>周末开放日</b>
+          每周六上午场馆免费参观，可现场体验白马体育的训练课流程。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">关于白马体育</span>
+        <h2 id="about-title">把专业场馆与科学训练放在同一套体系里</h2>
+        <p>白马体育起步于社区场馆运营，逐步形成“场馆 + 课程 + 赛事 + 会员”的一体化服务。我们相信，运动习惯的养成不靠一时热情，而靠稳定的场地、合适的难度和持续的正向反馈。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">场</div>
+          <h3>自营场馆，时间可控</h3>
+          <p>白马体育在营场馆均采用自营管理，灯光、地胶、通风与器材按周期维护，训练时段优先保障课程与会员使用，减少临时改约带来的困扰。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip gold" aria-hidden="true">课</div>
+          <h3>分级课程，进度可见</h3>
+          <p>篮球、羽毛球、游泳与体能训练均设入门、进阶、提高三级路径，每八周一次阶段测评，家长可在会员中心查看训练记录与教练建议。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">赛</div>
+          <h3>赛事活动，持续参与</h3>
+          <p>白马体育每年组织四季联赛与亲子运动日，让学员在真实对抗中理解规则、协作与输赢，把课堂上的技术用出来。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">课程项目</span>
+        <h2 id="programs-title">按年龄与基础选择合适的中班型</h2>
+        <p>课程以小组授课为主，师生比控制在 1:8 以内。以下项目均可通过白马体育会员中心查询余位并预约试听。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="课程筛选">
+        <button class="chip active" type="button" data-filter="all">全部课程</button>
+        <button class="chip" type="button" data-filter="kid">青少年</button>
+        <button class="chip" type="button" data-filter="adult">成人</button>
+        <button class="chip" type="button" data-filter="family">亲子</button>
+      </div>
+
+      <div class="grid-3" id="programGrid">
+        <article class="card program-card" data-cat="kid">
+          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=70" alt="白马体育篮球训练课，学员在木地板球场练习投篮动作" width="800" height="500" loading="lazy">
+          <div class="program-body">
+            <div class="program-meta"><span class="pill">青少年</span><span class="pill gold">6-15 岁</span></div>
+            <h3>篮球基础与进阶班</h3>
+            <p>从运球、传球、投篮手型到小组攻防，白马体育篮球课按能力分组，每节课包含热身、技术分解、对抗练习与拉伸，避免只练不赛或只赛不练。</p>
+            <div class="engage">
+              <button class="act-btn" type="button" data-like>♡ 点赞 <span class="like-num">248</span></button>
+              <button class="act-btn" type="button" data-fav>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card program-card" data-cat="kid adult">
+          <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=70" alt="白马体育羽毛球场地内，两名学员进行多拍对拉练习" width="800" height="500" loading="lazy">
+          <div class="program-body">
+            <div class="program-meta"><span class="pill">青少年 / 成人</span><span class="pill gold">小班</span></div>
+            <h3>羽毛球技术精修班</h3>
+            <p>围绕步法、发力与落点控制设计训练，配合多球与实战复盘。白马体育场馆提供专业地胶与灯光，减少眩光干扰，适合长期规律练习。</p>
+            <div class="engage">
+              <button class="act-btn" type="button" data-like>♡ 点赞 <span class="like-num">186</span></button>
+              <button class="act-btn" type="button" data-fav>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card program-card" data-cat="kid adult">
+          <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=70" alt="白马体育恒温泳池中，教练指导学员进行自由泳呼吸练习" width="800" height="500" loading="lazy">
+          <div class="program-body">
+            <div class="program-meta"><span class="pill">青少年 / 成人</span><span class="pill gold">恒温泳池</span></div>
+            <h3>游泳安全与技能课</h3>
+            <p>先建立水中安全意识，再学习蛙泳、自由泳技术。白马体育采用分道教学，教练岸边观察与下水示范结合，每班配置安全员。</p>
+            <div class="engage">
+              <button class="act-btn" type="button" data-like>♡ 点赞 <span class="like-num">302</span></button>
+              <button class="act-btn" type="button" data-fav>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card program-card" data-cat="kid family">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="白马体育体能训练区，亲子组合进行平衡与协调练习" width="800" height="500" loading="lazy">
+          <div class="program-body">
+            <div class="program-meta"><span class="pill">亲子</span><span class="pill gold">周末班</span></div>
+            <h3>亲子体能游戏课</h3>
+            <p>以跑跳、平衡、投掷与拉伸为主线，把体能训练包装成亲子协作任务。白马体育希望通过共同完成动作，让运动成为家庭交流的一部分。</p>
+            <div class="engage">
+              <button class="act-btn" type="button" data-like>♡ 点赞 <span class="like-num">141</span></button>
+              <button class="act-btn" type="button" data-fav>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card program-card" data-cat="kid">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="白马体育青少年体能课，学员在教练口令下完成核心稳定训练" width="800" height="500" loading="lazy">
+          <div class="program-body">
+            <div class="program-meta"><span class="pill">青少年</span><span class="pill gold">体测报告</span></div>
+            <h3>青少年体能与体态班</h3>
+            <p>针对久坐与运动不足带来的体态问题，安排核心稳定、柔韧与灵敏度训练。白马体育每期提供一次基础体测，用数据说明变化。</p>
+            <div class="engage">
+              <button class="act-btn" type="button" data-like>♡ 点赞 <span class="like-num">167</span></button>
+              <button class="act-btn" type="button" data-fav>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card program-card" data-cat="adult family">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=70" alt="白马体育成人团体训练课，会员使用轻器械完成循环训练" width="800" height="500" loading="lazy">
+          <div class="program-body">
+            <div class="program-meta"><span class="pill">成人</span><span class="pill gold">强度分级</span></div>
+            <h3>成人循环体能课</h3>
+            <p>以心率区间控制训练强度，结合力量、耐力与灵活性内容。白马体育为久未运动的成人设置低冲击入口，逐步过渡到常规循环训练。</p>
+            <div class="engage">
+              <button class="act-btn" type="button" data-like>♡ 点赞 <span class="like-num">213</span></button>
+              <button class="act-btn" type="button" data-fav>☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="filterHint" class="hidden" style="color:var(--muted);font-size:.9rem;margin-top:1rem">当前筛选下暂无课程，请切换其他分类。</p>
+    </div>
+  </section>
+
+  <section id="venues" aria-labelledby="venues-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">场馆网络</span>
+        <h2 id="venues-title">就近参与，让通勤不再成为放弃运动的理由</h2>
+        <p>白马体育在场馆选址上优先考虑公共交通与社区密度，场馆内设置更衣、淋浴、饮水与等候区，家长可在休息区完成工作或阅读。</p>
+      </div>
+      <div class="venue">
+        <div class="venue-item">
+          <div>
+            <h3>白马体育·滨江综合馆</h3>
+            <p>篮球 2 片 / 羽毛球场 8 片 / 体能区 1 处 · 工作日 09:00-22:00</p>
+          </div>
+          <button class="btn btn-ghost" type="button" data-open-modal="join">预约参观</button>
+        </div>
+        <div class="venue-item">
+          <div>
+            <h3>白马体育·云栖游泳中心</h3>
+            <p>恒温泳池 25 米 6 道 / 儿童浅水区 · 分时段开放</p>
+          </div>
+          <button class="btn btn-ghost" type="button" data-open-modal="join">预约参观</button>
+        </div>
+        <div class="venue-item">
+          <div>
+            <h3>白马体育·城北青少年运动基地</h3>
+            <p>篮球 / 羽毛球 / 体适能教室 · 以青少年课程为主</p>
+          </div>
+          <button class="btn btn-ghost" type="button" data-open-modal="join">预约参观</button>
+        </div>
+        <div class="venue-item">
+          <div>
+            <h3>白马体育·湖滨社区运动站</h3>
+            <p>半场篮球 / 多功能训练区 · 支持会员自由练习</p>
+          </div>
+          <button class="btn btn-ghost" type="button" data-open-modal="join">预约参观</button>
+        </div>
+      </div>
+      <div class="engage" style="margin-top:1.2rem">
+        <button class="act-btn" type="button" data-copy>复制本页链接</button>
+        <button class="act-btn" type="button" data-share>分享给朋友</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="coach" aria-labelledby="coach-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">教练团队</span>
+        <h2 id="coach-title">会训练，也会表达</h2>
+        <p>白马体育的教练大多具备体育教育或运动训练背景，入职后需要完成课堂安全、动作纠错与沟通表达培训。我们更看重教练能否把动作讲清楚、把进步说具体。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">林</div>
+          <h3>林教练 · 篮球教学负责人</h3>
+          <p>专注青少年篮球启蒙与分组教学，擅长用简化规则让低龄学员快速进入对抗情境。负责白马体育篮球课程的阶段测评标准制定。</p>
+          <button class="act-btn" type="button" data-modal="coach1">查看教练简介</button>
+        </article>
+        <article class="card">
+          <div class="icon-chip gold" aria-hidden="true">周</div>
+          <h3>周教练 · 游泳安全主管</h3>
+          <p>负责泳池安全流程与救生演练，主张先建立水感再追求速度。白马体育游泳课的呼吸节奏训练模块由其主导设计。</p>
+          <button class="act-btn" type="button" data-modal="coach2">查看教练简介</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">运动资讯</span>
+        <h2 id="news-title">场馆里的新动态</h2>
+        <p>课程调整、赛事报名与场馆维护信息会在这里更新，会员也可在会员中心订阅提醒。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><b>12</b>月 03</div>
+          <div>
+            <h3>白马体育冬季联赛开启报名</h3>
+            <p>本届冬季联赛设 U10、U13 与成人混合组，比赛日集中在周末，报名截止 12 月 18 日，参赛队伍可获赛程与训练建议。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>11</b>月 26</div>
+          <div>
+            <h3>滨江综合馆灯光升级完成</h3>
+            <p>羽毛球区域更换为低眩光灯具，改善高球判断体验。白马体育同步调整了晚间训练时段的开灯时间。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>11</b>月 15</div>
+          <div>
+            <h3>云栖游泳中心增设周末亲子时段</h3>
+            <p>新增周六上午亲子游泳时段，需一名成人陪同。白马体育建议首次参与者提前十分钟到场熟悉浅水区。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>11</b>月 02</div>
+          <div>
+            <h3>青少年体测报告上线会员中心</h3>
+            <p>体测数据包含柔韧、平衡、灵敏与基础耐力四项，白马体育教练会在报告后附上下一阶段的训练重点建议。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2 id="faq-title">报名前你可能想了解的事</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>零基础可以参加白马体育的课程吗？</summary>
+          <p>可以。白马体育为篮球、羽毛球、游泳与体能课程都设置了入门班型，教练会先评估基础动作与运动经验，再安排合适的分组，避免因难度不匹配而失去兴趣。</p>
+        </details>
+        <details>
+          <summary>课程时间能否固定？</summary>
+          <p>常规班按固定时段排课，报名后可在会员中心查看整期课表。若当月需要临时调整，可提前 24 小时申请同级别课程调课，具体以场馆余位为准。</p>
+        </details>
+        <details>
+          <summary>家长可以在场馆内等候吗？</summary>
+          <p>可以。白马体育在主要场馆设置了家长等候区与饮水点，部分场馆提供阅读角。训练期间请尽量不进入教学区，以免影响学员注意力。</p>
+        </details>
+        <details>
+          <summary>游泳课的安全措施有哪些？</summary>
+          <p>白马体育泳池按分道教学组织课程，课程期间配置安全员巡查，入场前进行热身与安全说明，儿童课程要求家长完成接送确认。教练团队定期参与救生演练。</p>
+        </details>
+        <details>
+          <summary>如何预约场馆自由练习？</summary>
+          <p>会员可在会员中心选择场馆与时段完成预约，系统会显示剩余场地。白马体育建议提前一天预约高峰时段，到场后凭预约记录核销入场。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="cta-title">先来一次体验，再决定长期运动计划</h2>
+          <p>留下联系方式，白马体育课程顾问会根据年龄、基础与通勤距离推荐场馆与班型，并协助安排一次体验课。</p>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn btn-primary" type="button" data-open-modal="join">预约体验课</button>
+          <button class="btn btn-ghost" type="button" data-open-modal="post">投稿运动故事</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand-foot"><span class="logo-mark" aria-hidden="true" style="box-shadow:none">白</span>白马体育</div>
+        <p style="font-size:.9rem;margin-bottom:0">城市运动场馆运营与青少年体育培训品牌，提供篮球、羽毛球、游泳与体能训练课程，让运动成为日常。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#programs">课程项目</a></li>
+          <li><a href="#venues">场馆网络</a></li>
+          <li><a href="#coach">教练团队</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>会员服务</h4>
+        <ul>
+          <li><a href="#programs">课程预约</a></li>
+          <li><a href="#venues">场馆自由练习</a></li>
+          <li><a href="#news">赛事与活动</a></li>
+          <li><a href="#faq">帮助中心</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>服务时间：每日 09:00-21:00</li>
+          <li>客服邮箱：service@baimasports.example</li>
+          <li>团体合作：合作@baimasports.example</li>
+          <li><button class="act-btn" type="button" data-copy style="margin-top:.3rem">复制链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 白马体育 · 城市运动场馆运营与青少年体育培训</span>
+      <span>本页面内容为品牌展示用途，课程安排以会员中心为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalBox">
+    <h3 id="modalTitle">预约体验课</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('siteNav');
+  if(menuToggle && nav){
+    menuToggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('[data-like]');
+    if(likeBtn){
+      var num = likeBtn.querySelector('.like-num');
+      var n = parseInt(num.textContent.replace(/\D/g,''),10) || 0;
+      var on = likeBtn.classList.toggle('on');
+      num.textContent = on ? (n + 1) : (n - 1);
+      likeBtn.textContent = likeBtn.textContent; // noop保持结构
+      if(on){
+        likeBtn.innerHTML = '♥ 已赞 <span class="like-num">' + (n+1) + '</span>';
+        showToast('已为这门课程点赞');
+      } else {
+        likeBtn.innerHTML = '♡ 点赞 <span class="like-num">' + (n-1) + '</span>';
+        showToast('已取消点赞');
+      }
+      return;
+    }
+
+    var favBtn = e.target.closest('[data-fav]');
+    if(favBtn){
+      var fav = favBtn.classList.toggle('on');
+      favBtn.classList.toggle('gold-on', fav);
+      favBtn.textContent = fav ? '★ 已收藏' : '☆ 收藏';
+      showToast(fav ? '已加入收藏，可在会员中心查看' : '已取消收藏');
+      return;
+    }
+
+    var copyBtn = e.target.closest('[data-copy]');
+    if(copyBtn){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，可粘贴分享');
+        }).catch(function(){
+          showToast('请手动复制地址栏链接');
+        });
+      } else {
+        showToast('请手动复制地址栏链接');
+      }
+      return;
+    }
+
+    var shareBtn = e.target.closest('[data-share]');
+    if(shareBtn){
+      if(navigator.share){
+        navigator.share({title:document.title, url:window.location.href}).catch(function(){});
+      } else {
+        showToast('已生成分享提示：复制链接发送给朋友');
+      }
+      return;
+    }
+
+    var openBtn = e.target.closest('[data-open-modal]');
+    if(openBtn){
+      openModal(openBtn.getAttribute('data-open-modal'));
+      return;
+    }
+
+    var coachBtn = e.target.closest('[data-modal]');
+    if(coachBtn){
+      openCoach(coachBtn.getAttribute('data-modal'));
+      return;
+    }
+  });
+
+  /* 课程筛选 */
+  var chips = document.querySelectorAll('[data-filter]');
+  var cards = document.querySelectorAll('#programGrid .program-card');
+  var hint = document.getElementById('filterHint');
+  var filterDone = false;
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
+        var ok = (f === 'all') || cats.indexOf(f) > -1;
+        card.classList.toggle('hidden', !ok);
+        if(ok) shown++;
+      });
+      hint.classList.toggle('hidden', shown > 0);
+      filterDone = true;
+    });
+  });
+
+  /* 弹窗 */
+  var backdrop = document.getElementById('modalBackdrop');
+  var modalBox = document.getElementById('modalBox');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+
+  function fillJoin(){
+    modalTitle.textContent = '预约体验课';
+    modalBody.innerHTML =
+      '<p style="color:var(--ink-2);font-size:.92rem;margin:0">填写基本信息，白马体育课程顾问将在一个工作日内联系你确认场馆与时段。</p>' +
+      '<label for="mName">称呼</label><input id="mName" type="text" placeholder="请输入称呼" autocomplete="name">' +
+      '<label for="mPhone">联系电话</label><input id="mPhone" type="tel" placeholder="请输入手机号" autocomplete="tel">' +
+      '<label for="mNote">想体验的课程</label><input id="mNote" type="text" placeholder="如：篮球基础班 / 游泳入门">' +
+      '<div class="modal-actions"><button class="btn btn-ghost" type="button" data-close>取消</button><button class="btn btn-primary" type="button" id="joinSubmit">提交预约</button></div>';
+    var sub = document.getElementById('joinSubmit');
+    sub.addEventListener('click', function(){
+      var name = document.getElementById('mName').value.trim();
+      var phone = document.getElementById('mPhone').value.trim();
+      if(!name || !phone){
+        showToast('请填写称呼与联系电话');
+        return;
+      }
+      closeModal();
+      showToast('预约已提交，顾问将尽快联系你');
+    });
+  }
+
+  function fillPost(){
+    modalTitle.textContent = '投稿运动故事';
+    modalBody.innerHTML =
+      '<p style="color:var(--ink-2);font-size:.92rem;margin:0">欢迎分享你在白马体育场馆训练、参赛或亲子运动中的经历，我们会选取内容在运动资讯栏目展示。</p>' +
+      '<label for="pTitle">标题</label><input id="pTitle" type="text" placeholder="给故事起个标题">' +
+      '<label for="pBody">内容</label><textarea id="pBody" rows="4" placeholder="简单描述你的运动故事"></textarea>' +
+      '<div class="modal-actions"><button class="btn btn-ghost" type="button" data-close>取消</button><button class="btn btn-primary" type="button" id="postSubmit">提交投稿</button></div>';
+    var ps = document.getElementById('postSubmit');
+    ps.addEventListener('click', function(){
+      var t = document.getElementById('pTitle').value.trim();
+      if(!t){
+        showToast('请先填写故事标题');
+        return;
+      }
+      closeModal();
+      showToast('投稿已收到，感谢你的分享');
+    });
+  }
+
+  function openModal(type){
+    if(type === 'post'){ fillPost(); } else { fillJoin(); }
+    backdrop.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    var firstInput = modalBody.querySelector('input,textarea');
+    if(firstInput) setTimeout(function(){ firstInput.focus(); }, 60);
+  }
+
+  function openCoach(key){
+    modalTitle.textContent = key === 'coach1' ? '林教练 · 篮球教学负责人' : '周教练 · 游泳安全主管';
+    if(key === 'coach1'){
+      modalBody.innerHTML = '<p>林教练从事青少年篮球教学十一年，长期负责白马体育篮球课程的分级设计与阶段测评。他主张把复杂技术拆成可完成的小任务，让学员在每节课结束时都能说出一项具体的进步。</p><p>训练之外，林教练参与白马体育场馆的器材检查与课堂安全流程制定，强调热身、补水与运动后拉伸的完整闭环。</p>';
+    } else {
+      modalBody.innerHTML = '<p>周教练负责白马体育游泳中心的安全管理与救生演练，具备游泳教学与水上安全相关经验。她认为游泳教学的第一目标是建立稳定水感与安全意识，其次才是速度与距离。</p><p>在课程设计上，周教练把呼吸节奏与身体平衡作为入门阶段的核心，并通过分道教学与岸边观察兼顾不同基础的学员。</p>';
+    }
+    modalBody.innerHTML += '<div class="modal-actions"><button class="btn btn-primary" type="button" data-close>知道了</button></div>';
+    backdrop.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(){
+    backdrop.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  backdrop.addEventListener('click', function(e){
+    if(e.target === backdrop || e.target.closest('[data-close]')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "name": "白马体育",
+      "url": "https://www.baimasports.example/",
+      "description": "白马体育是城市运动场馆运营与青少年体育培训品牌，提供篮球、羽毛球、游泳与体能训练课程、场馆预约与赛事活动。",
+      "areaServed": "中国",
+      "knowsAbout": ["城市运动场馆", "青少年体育培训", "篮球课程", "羽毛球场地", "游泳培训", "体能训练"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "service@baimasports.example",
+        "availableLanguage": "zh-CN"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "白马体育",
+      "url": "https://www.baimasports.example/",
+      "inLanguage": "zh-CN",
+      "publisher": {"@type": "SportsOrganization", "name": "白马体育"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "零基础可以参加白马体育的课程吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "可以。白马体育为篮球、羽毛球、游泳与体能课程都设置了入门班型，教练会先评估基础动作与运动经验，再安排合适分组。"}
+        },
+        {
+          "@type": "Question",
+          "name": "课程时间能否固定？",
+          "acceptedAnswer": {"@type": "Answer", "text": "常规班按固定时段排课，报名后可在会员中心查看整期课表，提前 24 小时可申请同级别课程调课。"}
+        },
+        {
+          "@type": "Question",
+          "name": "游泳课的安全措施有哪些？",
+          "acceptedAnswer": {"@type": "Answer", "text": "白马体育泳池按分道教学组织课程，课程期间配置安全员巡查，入场前进行热身与安全说明，教练团队定期参与救生演练。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
